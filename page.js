@@ -18,6 +18,7 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
     a.addEventListener('click', function () { if (a.dataset.office) { setOffice(a.dataset.office); if (form.elements.property_type.value === 'showroom') { form.elements.property_type.value = 'office'; d.getElementById('shop').hidden = true; } } from = a.dataset.from; setType(a.dataset.ask); push('cta_click', { office: office, request_type: type, form_location: from }); });
   });
   all('a[href^="tel:"]').forEach(function (a) { a.addEventListener('click', function () { push('call_click'); }); });
+  all('[data-wa]').forEach(function (a) { a.addEventListener('click', function () { push('cta_click', { office: office, request_type: 'whatsapp', form_location: a.dataset.wa }); }); });
   all('[data-map]').forEach(function (a) { a.addEventListener('click', function () { push('get_directions'); }); });
   all('video').forEach(function (v) { v.addEventListener('play', function () { push('video_play', { video_name: v.id }); }, { once: true }); });
   all('details').forEach(function (x) { x.addEventListener('toggle', function () { var v = x.querySelector('video'); if (v && !x.open) v.pause(); }); });

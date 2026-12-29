@@ -15,7 +15,7 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
   function setType(t) { type = t; d.getElementById('send').textContent = T.send[t]; d.getElementById('rq').textContent = T.rq[t]; }
   function setOffice(o) { office = o; form.elements.office_choice.value = o; }
   all('[data-ask]').forEach(function (a) {
-    a.addEventListener('click', function () { if (a.dataset.office) setOffice(a.dataset.office); from = a.dataset.from; setType(a.dataset.ask); push('cta_click', { office: office, request_type: type, form_location: from }); });
+    a.addEventListener('click', function () { if (a.dataset.office) { setOffice(a.dataset.office); if (form.elements.property_type.value === 'showroom') { form.elements.property_type.value = 'office'; d.getElementById('shop').hidden = true; } } from = a.dataset.from; setType(a.dataset.ask); push('cta_click', { office: office, request_type: type, form_location: from }); });
   });
   all('a[href^="tel:"]').forEach(function (a) { a.addEventListener('click', function () { push('call_click'); }); });
   all('[data-map]').forEach(function (a) { a.addEventListener('click', function () { push('get_directions'); }); });
@@ -56,9 +56,13 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
     all('#f-' + n + ' input, #f-' + n + ' textarea').forEach(function (i) { if (m) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
     return !m;
   }
+  // The list and the office / showroom buttons always agree.
   form.addEventListener('change', function (e) {
-    if (e.target.name === 'office_choice') office = e.target.value;
-    if (e.target.name === 'property_type') { var shop = e.target.value === 'showroom'; d.getElementById('shop').hidden = !shop; d.getElementById('wo').hidden = shop; }
+    var kind = form.elements.property_type, n = e.target.name;
+    if (n === 'office_choice') { office = e.target.value; if (office === 'showroom') kind.value = 'showroom'; else if (kind.value === 'showroom') kind.value = 'office'; }
+    else if (n === 'property_type') { if (e.target.value === 'showroom') setOffice('showroom'); else if (office === 'showroom') setOffice('not_specified'); }
+    else return;
+    d.getElementById('shop').hidden = kind.value !== 'showroom'; if (tried) check('property_type');
   });
   setOffice(form.elements.office_choice.value);  // the browser may bring back an earlier choice
   // Coming back with the browser's Back button: the form is ready for a new request.

@@ -36,7 +36,7 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
   function phone(raw, code) {
     var s = String(raw).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) & 15; }).replace(/[^\d+]/g, ''), typed = /^(\+|00)/.test(s);
     s = s.replace(/^(\+|00)/, '').replace(/\D/g, '');
-    if (!typed) { if (code === '966' && /^966\d{9}$/.test(s)) s = s.slice(3); s = code + s.replace(/^0/, ''); }
+    if (!typed) { if (code === '966' && /^966\d{9}$/.test(s)) s = s.slice(3); if (code !== '966' && s.indexOf(code) === 0 && s.length > 10) s = s.slice(code.length); s = code + s.replace(/^0/, ''); }
     if (/^966/.test(s)) { s = s.replace(/^9660/, '966'); return /^966(5\d{8}|1\d{8}|9200\d{5})$/.test(s) ? '+' + s : null; }
     return /^\d{8,15}$/.test(s) ? '+' + s : null;
   }
@@ -81,7 +81,7 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
   function done(p) {
     var n = p.name.split(/\s+/), lead = { phone_number: p.phone, first_name: n[0], last_name: n.slice(1).join(' ') }; if (/^\+966/.test(p.phone)) lead.country = 'SA';
     var ev = p.hp_ref ? null : { event: 'lead_form_submit', event_id: p.event_id, form_location: p.form_location, office_interest: p.office_interest, request_type: p.request_type, property_type: p.property_type, team_size: p.team_size, page_lang: L, lead: lead };
-    try { sessionStorage.setItem('thanks', JSON.stringify({ type: p.request_type, phone: p.phone, ev: ev })); } catch (e) {  // storage is blocked in this browser: count and answer here instead
+    try { sessionStorage.setItem('thanks', JSON.stringify({ type: p.request_type, phone: p.phone, back: location.pathname + location.search, ev: ev })); } catch (e) {  // storage is blocked in this browser: count and answer here instead
       if (ev && !DEMO) dl.push(ev);
       var m = d.createElement('p'), t = T.ok[p.request_type].split('{n}'), b = d.createElement('bdi'); b.dir = 'ltr'; b.textContent = p.phone; m.append(t[0], b, t[1]); m.tabIndex = -1; m.id = 'here'; form.replaceChildren(m); m.focus(); return;
     }

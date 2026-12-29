@@ -61,7 +61,10 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
     if (e.target.name === 'property_type') { var shop = e.target.value === 'showroom'; d.getElementById('shop').hidden = !shop; d.getElementById('wo').hidden = shop; }
   });
   setOffice(form.elements.office_choice.value);  // the browser may bring back an earlier choice
-  var started = 0, tried = 0, busy = 0, id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+  // Coming back with the browser's Back button: the form is ready for a new request.
+  window.addEventListener('pageshow', function (e) { if (e.persisted && busy) { busy = 0; id = newId(); d.getElementById('send').disabled = false; setType(type); } });
+  function newId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2); }
+  var started = 0, tried = 0, busy = 0, id = newId();
   form.addEventListener('input', function (e) { if (!started) { started = 1; push('form_start', { form_location: from }); } var n = e.target.name === 'code' ? 'phone' : e.target.name; if (tried && CHECK[n]) check(n); });
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return; tried = 1; d.getElementById('fail').hidden = true;

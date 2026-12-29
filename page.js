@@ -1,5 +1,5 @@
 /* The only settings. ENDPOINT: the Apps Script address ending in /exec. DEMO true: nothing is sent and the page says so. */
-var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzfdtw-tSyjZoAnhG8UwlK-UGXANYa5-1nTlVnjIekfG5E5FrixThdGVrbQ9xrbNxNP/exec', DEMO = false;
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMMMcsATsY7hLfeo90cf30bCcfj7b1TjqXGD5_6qbkuzNc/exec', DEMO = false;
 (function () {
   var d = document, L = d.documentElement.lang, T = window.TXT, q = new URLSearchParams(location.search), form = d.getElementById('lead');
   var dl = window.dataLayer = window.dataLayer || [], push = function (event, more) { dl.push(Object.assign({ event: event }, more || {})); };

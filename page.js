@@ -12,9 +12,10 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
   try { sessionStorage.setItem('ad', JSON.stringify(ad)); } catch (e) {}
   all('[data-lang]').forEach(function (a) { a.addEventListener('click', function () { var u = new URL(a.href); q.forEach(function (v, k) { if (k !== 'lang') u.searchParams.set(k, v); }); a.href = u; }); });
 
-  function setType(t) { type = t; d.getElementById('send').textContent = T.send[t]; }
+  function setType(t) { type = t; d.getElementById('send').textContent = T.send[t]; d.getElementById('rq').textContent = T.rq[t]; }
+  function setOffice(o) { office = o; form.elements.office_choice.value = o; }
   all('[data-ask]').forEach(function (a) {
-    a.addEventListener('click', function () { if (a.dataset.office) office = a.dataset.office; from = a.dataset.from; setType(a.dataset.ask); push('cta_click', { office: office, request_type: type, form_location: from }); });
+    a.addEventListener('click', function () { if (a.dataset.office) setOffice(a.dataset.office); from = a.dataset.from; setType(a.dataset.ask); push('cta_click', { office: office, request_type: type, form_location: from }); });
   });
   all('a[href^="tel:"]').forEach(function (a) { a.addEventListener('click', function () { push('call_click'); }); });
   all('[data-map]').forEach(function (a) { a.addEventListener('click', function () { push('get_directions'); }); });
@@ -55,6 +56,11 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzW0k9xUUdE784qwCa7WAiMM
     all('#f-' + n + ' input, #f-' + n + ' textarea').forEach(function (i) { if (m) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
     return !m;
   }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'office_choice') office = e.target.value;
+    if (e.target.name === 'property_type') { var shop = e.target.value === 'showroom'; d.getElementById('shop').hidden = !shop; d.getElementById('wo').hidden = shop; }
+  });
+  setOffice(form.elements.office_choice.value);  // the browser may bring back an earlier choice
   var started = 0, tried = 0, busy = 0, id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2);
   form.addEventListener('input', function (e) { if (!started) { started = 1; push('form_start', { form_location: from }); } var n = e.target.name === 'code' ? 'phone' : e.target.name; if (tried && CHECK[n]) check(n); });
   form.addEventListener('submit', function (e) {

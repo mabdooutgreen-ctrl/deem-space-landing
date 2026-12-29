@@ -56,13 +56,13 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0 0 6px}.o{display:flex;gap:
 .e{color:var(--err);font-weight:600;font-size:15px;line-height:1.5}.e:empty{display:none}.bad input:not([type=radio]),.bad .o label{border:2px solid var(--err)}
 .hp{position:absolute;inset-inline-start:-9999px}.pr{font-size:14px;line-height:1.7}
 .faq{padding-block:56px;max-width:860px}.faq h2{margin-bottom:18px}.faq .b{margin-top:28px}
-footer{background:var(--ink);color:#fff;padding-block:40px 120px}footer .w{display:grid;gap:14px}footer img{width:150px}footer a{min-height:44px;display:inline-flex;align-items:center}
+footer{background:var(--ink);color:#fff;padding-block:40px 120px}footer .w{display:grid;gap:28px}.fi{display:grid;gap:14px;align-content:start}.map{width:100%;height:260px;border:0;border-radius:4px;background:#22392f}.map.demo{display:grid;place-items:center}footer img{width:150px}footer a{min-height:44px;display:inline-flex;align-items:center}
 .stick{position:fixed;inset:auto 0 0;padding:10px 20px calc(12px + env(safe-area-inset-bottom));background:var(--ink);z-index:5;transition:transform .2s}.stick .b{width:100%}.stick.off{transform:translateY(110%);visibility:hidden}
 .thanks{min-height:100vh}.thanks main{padding-block:64px;max-width:860px}.thanks p{margin-top:16px;font-size:19px}
 [hidden]{display:none!important}
 @media(max-width:420px){.o.three{gap:6px}.o.three label{flex-direction:column;gap:4px;font-size:15px}}
 @media(min-width:900px){
-.w{padding-inline:64px}header .w{padding-block:20px}header img{width:176px}header .b{display:inline-flex}.stick{display:none}footer{padding-bottom:48px}
+.w{padding-inline:64px}header .w{padding-block:20px}header img{width:176px}header .b{display:inline-flex}.stick{display:none}footer{padding-bottom:48px}footer .w{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px}.map{height:100%;min-height:300px}
 h1{font-size:clamp(42px,4vw,58px);line-height:1.32}[lang=en] h1{font-size:clamp(56px,5.2vw,76px);line-height:.98}h2{font-size:38px}[lang=en] h2{font-size:52px}
 .hero>.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:stretch}.hero .t{padding:32px 48px 40px;padding-inline-start:max(64px,calc((100vw - 1312px)/2 + 64px));justify-content:center;gap:22px}.hero .t p{font-size:20px}
 .hero .bs{display:flex}.hero .place{display:block;font-size:17px}.hero .t .place{color:#fff}.hero>.g>img{height:min(540px,62svh)}

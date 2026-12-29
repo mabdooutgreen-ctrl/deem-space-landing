@@ -1,0 +1,84 @@
+{
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "query",
+     "key": "office",
+     "value": "malqa"
+    },
+    {
+     "type": "query",
+     "key": "lang",
+     "value": "en"
+    }
+   ],
+   "destination": "/en-malqa.html"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "query",
+     "key": "office",
+     "value": "malqa"
+    }
+   ],
+   "destination": "/ar-malqa.html"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "query",
+     "key": "office",
+     "value": "takhassusi"
+    },
+    {
+     "type": "query",
+     "key": "lang",
+     "value": "en"
+    }
+   ],
+   "destination": "/en-takhassusi.html"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "query",
+     "key": "office",
+     "value": "takhassusi"
+    }
+   ],
+   "destination": "/ar-takhassusi.html"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "query",
+     "key": "lang",
+     "value": "en"
+    }
+   ],
+   "destination": "/en-all.html"
+  },
+  {
+   "source": "/",
+   "destination": "/ar-all.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=604800"
+    }
+   ]
+  }
+ ]
+}
